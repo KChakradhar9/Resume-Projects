@@ -1,0 +1,156 @@
+PROJECT 05: INTERACTIVE SALES PERFORMANCE DASHBOARD
+
+Tool Used: Power BI
+
+🔹 WHY (Why this project was done)
+
+In real companies, decision-makers do not work with raw Excel sheets or static reports.
+They need interactive dashboards that help them:
+
+Quickly understand business performance
+
+Compare current performance with previous years
+
+Identify trends, growth, or decline
+
+Filter data based on business needs
+
+So this project was done to simulate a real-world business intelligence dashboard used by managers and analysts for decision-making.
+
+🔹 WHAT (What the project does)
+
+This project builds an interactive sales dashboard that:
+
+Shows overall business performance using KPI cards
+
+Compares current year sales with last year sales
+
+Calculates Year-over-Year growth
+
+Displays sales trends over time
+
+Allows users to filter data dynamically by:
+
+Year
+
+Region
+
+Category
+
+Supports drill-down from yearly to monthly analysis
+
+Provides both summary-level insights and detailed data views
+
+🔹 HOW (How the project was implemented)
+1️⃣ Data Preparation & Modeling
+
+Loaded sales data into Power BI
+
+Created a separate Date table
+
+Built relationships between Fact table and Date table
+
+Used a star schema approach
+
+Purpose:
+Ensures accurate time-based analysis and scalable data modeling.
+
+2️⃣ DAX Measures & Time Intelligence
+
+Created important business measures using DAX:
+
+Total Sales
+
+Sales Last Year (LY)
+
+Sales Year-over-Year %
+
+Total Orders
+
+Purpose:
+Transforms raw sales data into meaningful business metrics.
+
+3️⃣ KPI Cards (Top Summary)
+
+Designed KPI cards to display:
+
+Total Sales
+
+Last Year Sales
+
+YoY Growth %
+
+Total Orders
+
+Purpose:
+Gives stakeholders a quick snapshot of business health.
+
+4️⃣ Trend Analysis with Drill-Down
+
+Created a line chart using a Year → Month hierarchy
+
+Enabled drill-down for deeper time analysis
+
+Fixed month ordering using Month Number logic
+
+Purpose:
+Helps analyze seasonal trends and performance patterns over time.
+
+5️⃣ Interactivity using Slicers
+
+Added slicers for:
+
+Year
+
+Region
+
+Category
+
+Configured interactions so all visuals update together.
+
+Purpose:
+Allows users to explore data from multiple business perspectives.
+
+6️⃣ Supporting Visuals & Details
+
+Added Sales by Region / Category chart
+
+Added a detail table with sales and order metrics
+
+Applied formatting for readability and space efficiency
+
+Purpose:
+Balances high-level insights with detailed analysis.
+
+🔹 TOOLS USED & WHY
+🔸 Power BI
+
+Industry-standard BI tool
+
+Supports interactive dashboards
+
+Handles large datasets efficiently
+
+🔸 DAX
+
+Required for time-intelligence calculations
+
+Enables dynamic metrics based on filters
+
+🔹 BUSINESS VALUE (Why this project is useful)
+
+This dashboard helps businesses to:
+
+Track performance easily
+
+Compare yearly growth
+
+Identify top-performing regions and categories
+
+Make data-driven decisions
+
+Reduce dependency on static reports
+
+🔹 ONE-LINE INTERVIEW EXPLANATION
+
+“I built an interactive sales performance dashboard in Power BI using DAX, time intelligence, slicers, and drill-down to analyze business performance and trends.”
