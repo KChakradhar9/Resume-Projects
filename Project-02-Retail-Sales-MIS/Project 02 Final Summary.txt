@@ -1,0 +1,6 @@
+**Retail Sales Dashboard & MIS Report Pack | Microsoft Excel, Power Query, PivotTables**
+
+- Processed and cleaned 100K+ retail transaction records using Power Query, integrating four master datasets to build a structured reporting dataset.
+- Developed KPI summaries and PivotTable reports to analyze sales trends, product/category performance, regional contributions, and payment methods.
+- Reported 250.73M in net sales across 84,983 completed orders, with an average order value of 29,503.31 and estimated gross profit of 72.36M.
+- Built a management dashboard and independent KPI reconciliation checks, successfully validating all six headline metrics.

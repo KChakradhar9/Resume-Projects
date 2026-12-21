@@ -1,0 +1,96 @@
+# Project 02 – Retail Sales Dashboard & MIS Report Pack
+
+## 1. Project Overview
+
+Developed an Excel-based Retail Sales Management Information System (MIS) to analyze two years of retail transaction data, monitor sales performance, evaluate product and regional contributions, and generate management reporting metrics.
+
+The project demonstrates an end-to-end Excel reporting workflow using Power Query, data transformation, master-data integration, PivotTables, KPI calculations, and reconciliation checks.
+
+**Reporting Period:** January 2024 – December 2025  
+**Tools:** Microsoft Excel, Power Query, PivotTables, Excel formulas, Charts  
+**Dataset:** Synthetic retail sales dataset created for analytical practice.
+
+## 2. Dataset Overview
+
+The project used five related datasets:
+
+- Sales Transactions – 100,120 raw records.
+- Product Master – 500 records.
+- Customer Master – 10,000 records.
+- Store Master – 50 records.
+- Employee Master – 200 records.
+
+The sales data contained duplicate transactions, missing fields, inconsistent text values, invalid dates, and other data-quality issues.
+
+After transformation and cleaning, the reporting dataset contained **99,900 records**.
+
+## 3. Methodology
+
+### Data Preparation
+- Imported five datasets into Power Query.
+- Removed duplicate transaction records.
+- Handled missing and invalid values.
+- Standardized text fields and corrected data types.
+- Merged sales transactions with product, customer, store, and employee master data.
+- Created reporting fields such as Reporting Month, Estimated Gross Profit, and Profit Margin.
+
+### Data Analysis
+- Created KPI calculations for net sales, completed orders, units sold, average order value, discounts, and estimated gross profit.
+- Built PivotTables to analyze monthly sales, category performance, regional sales, store performance, products, and payment methods.
+- Identified top-performing products and sales categories.
+
+### Reporting and Validation
+- Developed a management dashboard with KPI summaries and charts.
+- Created a data validation sheet to compare dashboard KPIs against independently recalculated values.
+- Reconciled all six headline KPIs successfully.
+
+## 4. Key Business Metrics
+
+| KPI | Result |
+|---|---:|
+| Total Net Sales | 250,728,014.83 |
+| Completed Orders | 84,983 |
+| Units Sold | 339,251 |
+| Average Order Value | 29,503.31 |
+| Total Discount | 20,901,858.65 |
+| Estimated Gross Profit | 72,361,947.02 |
+| Estimated Profit Margin | 28.86% |
+
+*Values are expressed in the dataset's unspecified currency units.*
+
+## 5. Key Business Insights
+
+- Electronics was the largest sales category, contributing approximately 40% of total sales.
+- Sports contributed 16%, while Grocery and Home & Kitchen each contributed 15%.
+- Fashion accounted for approximately 14% of total sales.
+- The North region recorded the highest sales among the five regions.
+- Monthly sales remained relatively consistent across the two-year reporting period.
+- The analysis covered six payment methods, enabling comparison of payment-channel performance.
+
+## 6. KPI Definitions
+
+- **Net Sales:** Gross Sales minus Discount Amount.
+- **Average Order Value:** Completed Net Sales divided by Completed Orders.
+- **Estimated Gross Profit:** Net Sales minus estimated product cost of units sold.
+- **Estimated Profit Margin:** Estimated Gross Profit divided by Net Sales.
+
+Estimated gross profit is an analytical estimate based on the product master cost data, not audited accounting profit.
+
+## 7. Validation and Quality Checks
+
+Created an independent KPI reconciliation sheet to compare dashboard figures with recalculated values from the cleaned transaction table.
+
+All six headline KPIs matched:
+
+- Total Net Sales
+- Completed Orders
+- Units Sold
+- Average Order Value
+- Total Discount
+- Estimated Gross Profit
+
+## 8. Project Outcome
+
+Built an end-to-end Excel MIS reporting solution that transforms raw transaction and master data into structured management information. The workbook supports sales monitoring, category and regional comparisons, product analysis, and KPI reconciliation.
+
+**Important:** This project uses synthetic data and represents a simulated retail business scenario. Its results should not be presented as actual company performance.
