@@ -1,0 +1,41 @@
+PROJECT 1 (SHORT SUMMARY): SQL BUSINESS ANALYSIS ON OLIST E-COMMERCE DATA
+=========================================================================
+ 
+WHAT I DID
+Analyzed the Olist Brazilian e-commerce dataset (8 tables, about 550K rows, 2016-2018)
+in MySQL 8.0 using joins, subqueries, CTEs, aggregates and window functions (LAG, RANK,
+ROW_NUMBER). Validated the data first, then answered 6 business questions.
+ 
+KEY DECISIONS
+- Revenue = item price in R$ (freight excluded), delivered orders only (96,478 orders).
+- Trend analysis limited to Jan 2017 - Aug 2018, since other months have too few orders.
+- Reviews averaged per order; customers identified by customer_unique_id.
+ 
+DATA QUALITY ISSUES FOUND
+- 547 orders with multiple reviews
+- 610 products with no category
+- 8 delivered orders with no delivery date
+- 1 malformed review row
+ 
+RECONCILIATION
+Order item totals (price + freight) of R$15,843,553 vs payment totals of R$16,008,872
+across all orders: a gap of R$165,319, about 1.0%. Cause not investigated.
+ 
+KEY FINDINGS
+- Total delivered revenue: R$13.22M; peak month Nov 2017 (R$987,765)
+- Jan-Aug 2018 revenue (R$7.22M) was 21% above all of 2017 (R$5.96M)
+- Sao Paulo drove 38.3% of revenue; top 3 states (SP, RJ, MG) made up 63.3%
+- health_beauty was the top category (R$1.23M); top 5 categories about 40% of revenue
+- Late deliveries (8% of orders) scored 2.57 vs 4.29 for on-time orders (1.7-point gap)
+- Top seller earned R$226,988; 4 of the top 5 sellers are in SP
+- 97% of customers bought only once; 3% were repeat buyers
+ 
+SKILLS SHOWN
+SQL (joins, subqueries, CTEs, window functions, CASE, COALESCE), data validation,
+reconciliation, indexing, MySQL Workbench, business insight generation.
+ 
+ONE-LINE RESUME VERSION
+Analyzed 96,478 delivered orders (R$13.2M revenue) across 8 MySQL tables using joins,
+CTEs and window functions; found late deliveries scored 2.57 vs 4.29 on reviews and
+only 3% of customers returned.
+ 

@@ -1,0 +1,197 @@
+PROJECT 1: SQL BUSINESS ANALYSIS ON OLIST E-COMMERCE DATA
+==========================================================
+ 
+Author:        Chakradhar Katta
+Tools:         MySQL 8.0, MySQL Workbench
+Dataset:       Brazilian E-Commerce Public Dataset by Olist (Kaggle), Sep 2016 to Oct 2018
+Used on:       Business Analyst, Data Analyst and Reporting & MIS resumes
+ 
+ 
+1. GOAL
+-------
+Use SQL on a multi-table e-commerce dataset to answer six business questions about
+revenue, product categories, geography, delivery performance, sellers and customer
+retention, after validating the data first.
+ 
+ 
+2. DATASET (8 tables, about 550K rows)
+--------------------------------------
+customers              99,441
+sellers                 3,095
+products               32,951
+category_translation       71
+orders                 99,441
+order_items           112,650
+order_payments        103,886
+order_reviews          99,223
+ 
+ 
+3. DEFINITIONS AND DECISIONS
+----------------------------
+- Revenue = order_items.price (freight excluded), in Brazilian reais (R$), not dollars.
+- Only "delivered" orders are counted: 96,478 of 99,441 orders. This keeps cancelled and
+  unfinished orders from inflating revenue.
+- Trend analysis covers Jan 2017 to Aug 2018. Sep to Dec 2016 and Sep to Oct 2018 have
+  very few orders, and Nov 2016 has none, so growth percentages there are meaningless
+  (Jan 2017 showed +1,025,573%).
+- Reviews are averaged per order before joining, because some orders have more than one.
+- Customers are identified by customer_unique_id, because customer_id changes with
+  every order.
+ 
+ 
+4. PROCESS
+----------
+1. Installed and checked MySQL 8.0 (needed for CTEs and window functions).
+2. Created the olist database (utf8mb4) and 8 tables with suitable data types
+   (VARCHAR keys, DECIMAL for money, composite primary keys where needed).
+3. Loaded the CSVs with LOAD DATA LOCAL INFILE, converting empty values to NULL and
+   removing hidden carriage returns.
+4. Verified all row counts.
+5. Added 6 indexes to speed up joins.
+6. Ran data quality checks.
+7. Ran the 6 business queries and recorded the findings.
+ 
+ 
+5. DATA QUALITY FINDINGS
+------------------------
+Delivered orders:                          96,478 of 99,441 (97%)
+Delivered orders with no delivery date:    8
+Orders with more than one review:          547
+Products with no category:                 610
+Malformed review row (line breaks):        1 (CSV row 77917, 3 load warnings)
+Payments total (all orders, incl freight): R$16,008,872
+Items total (price + freight, all orders): R$15,843,553
+Gap vs payments total:                     R$165,319 (about 1.0%)
+Data date range:                           2016-09-04 to 2018-10-17
+ 
+Notes:
+- The payments and items totals cover all 99,441 orders and include freight, so they
+  are not comparable to the R$13.2M delivered-revenue figure, which is item price only
+  and delivered orders only.
+- The 1.0% gap (payments higher than items) was not investigated further. Do not state
+  a cause unless it is tested. Instalment interest is a possible explanation to check.
+ 
+ 
+6. BUSINESS FINDINGS
+--------------------
+Q1  Monthly revenue and MoM growth
+    Peak month was Nov 2017 at R$987,765 (Black Friday). Revenue for Jan-Aug 2018
+    (R$7.22M) was 21% above all of 2017 (R$5.96M).
+ 
+Q2  Top product categories
+    health_beauty led with R$1.23M, then watches_gifts (R$1.17M), bed_bath_table
+    (R$1.02M), sports_leisure (R$0.95M) and computers_accessories (R$0.89M).
+    The top 5 made up about 40% of delivered revenue.
+ 
+Q3  Revenue by customer state
+    SP drove 38.3% of revenue, RJ 13.3% and MG 11.7%. The top 3 states made up 63.3%.
+ 
+Q4  Do late deliveries lower review scores?
+    On-time orders (88,162) averaged 4.29. Late orders (7,661, about 8%) averaged 2.57,
+    a gap of 1.72 points.
+ 
+Q5  Top sellers
+    The top seller earned R$226,988 (SP). 4 of the top 5 sellers are in SP; the other is
+    in BA (R$217,940).
+ 
+Q6  Repeat vs one-time customers
+    97.0% of customers (90,557) bought once. Only 3.0% (2,801) came back.
+ 
+Headline numbers: R$13.22M total delivered revenue, 96,478 delivered orders.
+ 
+Contrast with the Superstore retention project: 98.4% of Superstore customers were
+repeat buyers, versus 3% on Olist.
+ 
+Caution on wording: Q4 shows an association, not proof of cause. Write "late orders
+scored 1.7 points lower", not "lateness causes low reviews".
+ 
+ 
+7. SQL CONCEPTS DEMONSTRATED
+----------------------------
+Joins (inner, left, multi-table)                    Q1, Q2, Q3, Q4, Q5
+Subqueries                                          Q6, data quality checks
+CTEs                                                Q1, Q4, Q5
+Aggregate functions                                 All queries
+Window functions (LAG, RANK, ROW_NUMBER, SUM OVER)  Q1, Q2, Q3, Q5, Q6
+CASE expressions                                    Q4, Q6
+COALESCE, NULLIF, date functions                    Q1, Q2, load script
+Data validation and reconciliation                  Data quality checks
+Indexing                                            Load script
+ 
+ 
+8. RESUME BULLETS
+-----------------
+BUSINESS ANALYST VERSION
+SQL Business Analysis on Olist E-commerce Data | MySQL, SQL (2026)
+- Analyzed 96,478 delivered orders (R$13.2M revenue, 2016-2018) across 8 relational
+  tables in MySQL, using joins, CTEs and window functions to answer 6 business questions.
+- Found late deliveries (8% of orders) averaged a 2.57 review score vs 4.29 for on-time
+  orders, a 1.7-point gap; recommended prioritizing delivery reliability to protect
+  customer satisfaction.
+- Found Sao Paulo drove 38% of revenue and the top 5 categories about 40%; only 3% of
+  customers returned after their first purchase, signalling a retention opportunity.
+ 
+DATA ANALYST VERSION
+SQL Business Analysis on Olist E-commerce Data | MySQL, SQL (2026)
+- Wrote MySQL queries using joins, subqueries, CTEs, aggregate functions and window
+  functions (LAG, RANK, ROW_NUMBER) on 8 tables and about 550K rows to analyze revenue,
+  categories, sellers and customers.
+- Validated data before analysis: found 547 orders with duplicate reviews, 610
+  uncategorised products and 8 delivered orders with no delivery date; averaged reviews
+  per order before joining and restricted trend analysis to Jan 2017-Aug 2018 to avoid
+  distorted growth rates.
+- Found revenue peaked in Nov 2017 (R$988K), 2018 Jan-Aug revenue was 21% above full-year
+  2017, and late orders scored 2.57 vs 4.29 on review score.
+ 
+REPORTING & MIS VERSION
+SQL Reporting on Olist E-commerce Data | MySQL, SQL (2026)
+- Built 6 reporting queries on 8 tables (about 550K rows): monthly revenue with MoM
+  growth, revenue share by state, top 10 categories and top 3 sellers per state.
+- Ran validation checks on the data: flagged 547 duplicate-review orders, 610
+  uncategorised products and 8 delivered orders missing a delivery date, and reconciled
+  order item totals (price + freight) against payment totals (R$15.84M vs R$16.01M), a
+  gap of about 1%.
+- Reported key KPIs: R$13.2M delivered revenue, Sao Paulo at 38% of sales, 8%
+  late-delivery rate and 3% repeat-customer rate.
+ 
+Keep only bullets whose numbers you have checked in your own results.
+ 
+ 
+9. INTERVIEW TALKING POINTS
+---------------------------
+- Why only delivered orders? Cancelled and unfinished orders would overstate revenue.
+- Why start the trend in Jan 2017? Earlier months had almost no orders, which produced
+  meaningless growth rates like +1,025,573%.
+- Why average reviews per order in Q4? 547 orders had several reviews, and joining
+  directly would double-count them.
+- Why customer_unique_id in Q6? customer_id is regenerated for each order, so it would
+  label every buyer as new.
+- What went wrong and how did you fix it? order_reviews has no primary key, so a repeated
+  load tripled the rows. I used TRUNCATE, reloaded once and confirmed 99,223 rows.
+- Why indexes? They let MySQL jump to matching rows instead of scanning whole tables,
+  which makes joins on 100K+ rows fast.
+- Limits of Q4? It shows association, not causation. Late orders may also differ in
+  category, region or seller.
+- What about the reconciliation gap? Payments exceeded item totals by about 1%
+  (R$165,319). I did not investigate the cause, but I would check instalment interest
+  first.
+ 
+ 
+10. HOW TO RE-RUN THIS PROJECT
+------------------------------
+1. Install MySQL 8.0 and MySQL Workbench; download the Olist dataset from Kaggle.
+2. Run: SET GLOBAL local_infile = 1;
+   Then add OPT_LOCAL_INFILE=1 under Edit Connection > Advanced > Others, and reconnect.
+3. Run 01_schema_and_load.sql (edit the CSV folder path if needed).
+4. Run 02_data_quality_checks.sql.
+5. Run 03_business_queries.sql.
+ 
+ 
+11. FILES IN THIS FOLDER
+------------------------
+01_schema_and_load.sql              Database, tables, data load, row counts, indexes
+02_data_quality_checks.sql          Validation checks
+03_business_queries.sql             Q1 to Q6 with findings in comments
+PROJECT_1_SQL_Full_Info.txt         This document
+PROJECT_1_SQL_Short_Summary.txt     One-page short summary
+ 
