@@ -1,0 +1,32 @@
+# Project 04 – Customer Churn Analysis
+
+## Business Problem
+
+A telecom company is experiencing customer churn, where existing customers discontinue their services. The company wants to understand customer churn patterns, identify customer segments with higher churn rates, and quantify the monthly revenue lost from customers who have already left. The analysis will support data-driven customer retention recommendations.
+
+## Primary KPIs
+
+1. **Total Customers:** Count of unique customers.
+2. **Churned Customers:** Count of customers who have left.
+3. **Churn Rate:** (Churned Customers / Total Customers) × 100.
+4. **Average Tenure:** Average customer tenure in months.
+5. **Monthly Revenue Lost to Churn:** Sum of monthly charges for customers who have churned.
+
+## Business Questions
+
+- What percentage of customers have churned?
+- How does churn vary across contract types?
+- Which tenure groups have higher churn?
+- How do monthly charges relate to churn?
+- Which customer segments show higher churn rates?
+- How much monthly revenue is associated with churned customers?
+
+## Analysis Scope
+
+Python and Pandas will be used for data preparation and exploratory analysis. Power BI and DAX will be used to calculate KPIs and build a one-page interactive dashboard.
+
+The analysis will identify associations and patterns, not claim that any particular factor causes churn.
+
+## Expected Outcome
+
+Provide 2–3 evidence-based business recommendations to help the company understand customer churn and improve retention.
