@@ -1,0 +1,36 @@
+PROJECT 3 (SHORT SUMMARY): AIRBNB DATA CLEANING, EDA & ETL PIPELINE
+===================================================================
+ 
+Source: Inside Airbnb, New York City | Scrape date: December 1, 2026
+ 
+WHAT I DID
+Cleaned and analyzed 30,067 New York City Airbnb listings (90 columns, 20 selected)
+using Python, Pandas and NumPy. Ran data quality checks, handled missing values,
+converted data types, flagged price outliers with the IQR method, validated the data
+with 6 automated checks, and performed EDA and SQL analysis. Loaded the cleaned data
+into MySQL with SQLAlchemy and PyMySQL and verified all 30,067 records.
+ 
+KEY DECISIONS
+- Removed 11 empty columns; no duplicate listing IDs, so no rows were removed.
+- Missing prices (10,523, or 35%) kept as null, not replaced with zero.
+- 2,046 potential price outliers (IQR upper bound $620.81) were inspected, not deleted.
+ 
+VALIDATION
+6 of 6 automated checks passed (unique IDs, positive prices, valid room types,
+availability 0-365, positive capacity, valid NYC coordinates). ETL row counts matched:
+30,067 in the DataFrame and 30,067 in MySQL.
+ 
+KEY FINDINGS
+- Bedford-Stuyvesant had the most listings (1,985).
+- Hotel rooms had the highest average price ($1,130.76, 321 priced listings); shared
+  rooms the lowest ($185.41, 149 priced listings).
+- Hotel rooms had the highest average availability (282.94 days).
+ 
+TOOLS
+Python, Pandas, NumPy, Matplotlib, Seaborn, SQLAlchemy, PyMySQL, MySQL, Jupyter Notebook,
+MySQL Workbench.
+ 
+ONE-LINE RESUME VERSION
+Built a Python ETL pipeline that cleaned 30,067 NYC Airbnb listings, passed 6 automated
+validation checks and loaded the data into MySQL with matching row counts.
+ 

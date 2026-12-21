@@ -1,0 +1,142 @@
+PROJECT 3: PYTHON DATA CLEANING, EDA & ETL PIPELINE (AIRBNB NYC)
+=================================================================
+ 
+Author:        Chakradhar Katta
+Tools:         Python, Pandas, NumPy, Matplotlib, Seaborn, SQLAlchemy, PyMySQL,
+               MySQL, MySQL Workbench, Jupyter Notebook
+Dataset:       Inside Airbnb, New York City (detailed listings.csv.gz)
+Source:        Inside Airbnb, New York City
+Scrape date:   December 1, 2026
+Used on:       Data Analyst and Reporting & MIS resumes
+ 
+ 
+1. GOAL
+-------
+Take a messy real-world dataset and turn it into a clean, validated, analysis-ready
+table. Analyze it, then load it into MySQL, showing a full Extract - Transform - Load
+(ETL) flow in Python.
+ 
+ 
+2. DATASET
+----------
+Original records:   30,067 listings
+Original columns:   90
+Selected columns:   20 reporting columns
+Raw file:           listings.csv.gz (read directly by Pandas, never overwritten)
+Cleaned file:       listings_cleaned.csv
+ 
+ 
+3. DATA CLEANING
+----------------
+- Profiled the structure, data types and missing values of all 90 columns.
+- Removed 11 completely empty columns.
+- Selected 20 columns relevant to listings, pricing, hosts and availability.
+- Checked duplicate listing IDs: none found, so no rows were removed.
+- Converted price from text to numeric.
+- Converted superhost indicators to Boolean values.
+- Replaced 1 missing listing name with "Unnamed Listing".
+- Handled missing reviews-per-month values for listings with zero reviews.
+- Kept missing prices as null (not replaced with zero).
+ 
+ 
+4. DATA QUALITY FINDINGS
+------------------------
+Listings with missing price:     10,523 (35.00% of all 30,067 listings)
+Listings with a price:           19,544
+Potential price outliers (IQR):  2,046 (10.47% of priced listings)
+IQR upper bound:                 $620.81
+ 
+Outlier treatment: flagged and inspected, not automatically deleted. About 10% of
+priced listings fall above the fence because Airbnb prices are heavily skewed, and
+many of these are genuine luxury listings. All price averages in the SQL analysis
+exclude null prices.
+ 
+ 
+5. AUTOMATED VALIDATION CHECKS (6 of 6 passed)
+----------------------------------------------
+PASS - Unique listing IDs
+PASS - Positive prices where available
+PASS - Valid room types
+PASS - Availability between 0 and 365
+PASS - Positive accommodates values
+PASS - Valid NYC coordinates
+ 
+ 
+6. EDA AND SQL ANALYSIS
+-----------------------
+Analysis covered: listing distribution by neighbourhood, average price by
+neighbourhood, superhost vs non-superhost comparison, availability by room type, and
+average price and listing count by room type. Three charts are in the notebook.
+ 
+Selected findings:
+- Bedford-Stuyvesant had the most listings among the neighbourhoods examined (1,985).
+- Hotel rooms had the highest average price by room type ($1,130.76, 321 priced
+  listings). Shared rooms had the lowest ($185.41, 149 priced listings).
+- Hotel rooms had the highest average availability (282.94 days).
+- Battery Park City had the highest average neighbourhood price ($1,957.09), but this
+  rests on only 15 priced listings, so it is not used as a headline finding.
+ 
+Caution: averages are pulled up by outliers. Medians are safer to quote.
+ 
+ 
+7. ETL AND MYSQL INTEGRATION
+----------------------------
+- Created the MySQL database airbnb_nyc_db.
+- Loaded the cleaned dataset into the listings table using Python (SQLAlchemy and
+  PyMySQL).
+- Verified the load by comparing row counts.
+ 
+ETL verification: PASS
+  DataFrame records: 30,067
+  MySQL records:     30,067
+  Records loaded:    30,067
+ 
+ 
+8. RESUME BULLETS
+-----------------
+Airbnb Data Cleaning, EDA & ETL Pipeline | Python, Pandas, NumPy, Matplotlib,
+Seaborn, SQLAlchemy, PyMySQL, MySQL (2026)
+- Profiled and transformed 30,067 NYC Airbnb listings across 90 columns using Pandas
+  and NumPy; removed 11 entirely empty columns, selected 20 relevant fields, converted
+  data types and handled missing values.
+- Identified 35% of listings (10,523) with missing prices and 2,046 potential price
+  outliers using the IQR method; retained nulls and inspected outliers rather than
+  imputing or deleting valid high-priced listings.
+- Implemented 6 automated data validation checks (unique IDs, price range, room types,
+  availability, capacity, coordinates), all passing on the cleaned dataset.
+- Performed exploratory and SQL-based analysis by neighbourhood, room type, host status
+  and availability; found hotel rooms averaged $1,130.76 (321 priced listings) vs
+  $185.41 for shared rooms (149).
+- Built a Python ETL pipeline with SQLAlchemy and PyMySQL, loading 30,067 records into
+  MySQL and verifying the load by row-count reconciliation.
+ 
+Data Analyst resume: use all five bullets.
+Reporting & MIS resume: use bullets 1, 2, 3 and 5.
+ 
+ 
+9. INTERVIEW TALKING POINTS
+---------------------------
+- Why 20 of 90 columns? The rest were empty, free text or not relevant to pricing and
+  listing analysis. I reviewed all 90 before choosing.
+- Why not delete the 2,046 outliers? Prices are skewed, and a plain IQR fence flags
+  many genuine luxury listings. I inspected them instead.
+- Why keep missing prices as null? Replacing them with zero would drag averages down
+  and create fake free listings. Price averages exclude nulls.
+- Why no rows removed? There were no duplicate IDs, and the issues were at the column
+  and value level.
+- How do you know the load worked? Row counts match (30,067 in the DataFrame and in
+  MySQL), and the 6 validation checks pass on the cleaned data.
+- Limits? About 35% of listings have no price, so price findings describe only the
+  priced listings. Averages are sensitive to outliers.
+ 
+ 
+10. FILES
+---------
+Dataset/Raw/listings.csv.gz
+Dataset/Cleaned/listings_cleaned.csv
+Jupyter Notebook/Airbnb_Data_Cleaning_EDA.ipynb
+SQL/Airbnb_Analysis_Queries.sql
+Documentation/Project_Summary.txt (this file)
+Documentation/Project_Summary_Short.txt
+Documentation/Data_Dictionary.txt
+ 
