@@ -82,3 +82,9 @@ Estimated gross profit is an analytical estimate based on synthetic product cost
 Built an Excel-based MIS reporting solution that transforms raw transaction and master data into structured management information. The workbook supports sales monitoring, category and regional comparisons, product analysis, and KPI reconciliation.
 
 **Note:** This project uses synthetic data and represents a simulated retail business scenario. Results should not be interpreted as actual company performance.
+
+## Dashboard Workbook
+
+The original Excel dashboard workbook (`Retail_Sales_MIS.xlsx`) is not included in this repository because its file size (42.7 MB) exceeds GitHub's regular file upload limit.
+
+The workbook contains the interactive Excel MIS dashboard, PivotTables, KPI reports, and validation checks. The project documentation and summary are available in this repository.
